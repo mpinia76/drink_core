@@ -726,7 +726,7 @@ class DrinkUtils {
 			$to2 = $nameTo . " <" . $to . ">";
 			$headers = 'MIME-Version: 1.0' . "\r\n";
 			$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
-			$headers .= "From: " . CDT_POP_MAIL_FROM;
+			$headers .= "From: " . DrinkConfig::MAIL_FROM;
 
 			if (!mail($to2, $subject, $msg, $headers)){
 				self::log("Ocurrió un error en el envío del mail a $to2") ;
