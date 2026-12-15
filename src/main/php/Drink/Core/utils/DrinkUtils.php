@@ -75,8 +75,8 @@ class DrinkUtils {
 	const DRINK_TIPO_PRODUCTO_DEFAULT = 21;
 	const DRINK_MARCA_PRODUCTO_DEFAULT = 24;
 
-    const PHONE_WHATSAPP ='+5492215701741';
-    const API_KEY_WHATSAPP ='619127';
+    const PHONE_WHATSAPP ='+5492494558058';
+    const API_KEY_WHATSAPP ='594785';
 
 	public static function isAdmin( User $user ){
 
@@ -118,6 +118,17 @@ class DrinkUtils {
 		}
 
 		return $res;
+	}
+
+	/**
+	 * formatea un monto para el texto de WhatsApp.
+	 * Le agrega ".-" al final para que la app de mensajes no lo detecte
+	 * como un numero de telefono y lo muestre cortado/como enlace.
+	 * @param $monto
+	 * @return string
+	 */
+	public static function formatMontoToWhatsapp( $monto ){
+		return self::formatMontoToView( $monto ) . '.-';
 	}
 
 
@@ -861,10 +872,12 @@ class DrinkUtils {
             $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             // echo "Output:".$html;  // you can print the output for troubleshooting
             curl_close($ch);
+            self::log("Estado del envío a Whatsapp ".$status." Mensaje: ".$message." Output:".$html) ;
             return (int) $status;
         }
         else
         {
+            self::log("Error del init del curl del envío a Whatsapp Mensaje: ".$message) ;
             return false;
         }
     }
