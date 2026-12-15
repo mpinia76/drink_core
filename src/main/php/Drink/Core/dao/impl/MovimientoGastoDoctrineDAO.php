@@ -105,7 +105,7 @@ class MovimientoGastoDoctrineDAO extends CrudDAO implements IMovimientoGastoDAO{
 		
 	}
 
-	public function getTotales(Cuenta $cuenta = null, \Datetime $fecha = null){
+	public function getTotales(?Cuenta $cuenta = null, ?\Datetime $fecha = null){
 	
 		try {
 			
@@ -190,7 +190,7 @@ class MovimientoGastoDoctrineDAO extends CrudDAO implements IMovimientoGastoDAO{
 		}
 	}
 	
-	public function getTotalesMes(Cuenta $cuenta=null, \Datetime $fecha){
+	public function getTotalesMes(?Cuenta $cuenta, \Datetime $fecha){
 	
 		try {
 			
@@ -239,7 +239,7 @@ class MovimientoGastoDoctrineDAO extends CrudDAO implements IMovimientoGastoDAO{
 		}
 	}
 	
-	public function getTotalesAnioPorMes(Cuenta $cuenta=null, $anio){
+	public function getTotalesAnioPorMes(?Cuenta $cuenta, $anio){
 	
 		try {
 			

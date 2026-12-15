@@ -84,6 +84,11 @@ class Pack extends Entity{
 	 * @Column(type="string", length=50)
 	 */
 	private $nombre;
+
+	/**
+	 * no persistido (antes era propiedad dinámica)
+	 */
+	private $descuento;
 	
     
 	public function __construct(){

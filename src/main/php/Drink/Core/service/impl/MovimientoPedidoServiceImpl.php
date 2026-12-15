@@ -31,7 +31,7 @@ class MovimientoPedidoServiceImpl extends MovimientoCajaServiceImpl {
 		return DAOFactory::getMovimientoPedidoDAO();
 	}
 
-	function getTotales( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotales( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotales($cuenta, $fecha);
 		$totales = $result[0];

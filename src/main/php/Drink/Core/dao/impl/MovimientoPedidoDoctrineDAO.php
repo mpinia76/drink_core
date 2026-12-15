@@ -89,7 +89,7 @@ class MovimientoPedidoDoctrineDAO extends CrudDAO implements IMovimientoPedidoDA
 		
 	}
 
-	public function getTotales(Cuenta $cuenta=null, \Datetime $fecha = null){
+	public function getTotales(?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 	
 		try {
 			

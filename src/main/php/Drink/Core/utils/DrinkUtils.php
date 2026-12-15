@@ -275,7 +275,7 @@ class DrinkUtils {
 	}
 
 
-	public static function addDays($date, $dateFormat="", $days){
+	public static function addDays($date, $dateFormat, $days){
 
 		$date->modify("+$days day");
 		return $date;
@@ -744,7 +744,7 @@ class DrinkUtils {
 	}
 
 	public static function Format_toDecimal( $pNum ){
-		if ( is_null($pNum) ) {
+		if ( is_null($pNum) || $pNum === '' ) { // PHP 8: number_format('') lanza TypeError
 			return( '0,00' );
 		}else{
 			return( trim( number_format($pNum, 2, ',', '.') ) );

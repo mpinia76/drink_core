@@ -49,7 +49,7 @@ class MovimientoCajaServiceImpl extends CrudService implements IMovimientoCajaSe
 		return DAOFactory::getMovimientoCajaDAO();
 	}
 	
-	function getMovimientos( Cuenta $cuenta, \Datetime $fecha = null){
+	function getMovimientos( Cuenta $cuenta, ?\Datetime $fecha = null){
 	
 		$criteria = new MovimientoCajaCriteria();
 		
@@ -60,7 +60,7 @@ class MovimientoCajaServiceImpl extends CrudService implements IMovimientoCajaSe
 		return $this->getList( $criteria );
 	}
 	
-	function getMovimientosTarjetas( $cuentas, \Datetime $fecha = null){
+	function getMovimientosTarjetas( $cuentas, ?\Datetime $fecha = null){
 	
 		$criteria = new MovimientoCajaCriteria();
 		
@@ -73,7 +73,7 @@ class MovimientoCajaServiceImpl extends CrudService implements IMovimientoCajaSe
 	
 	
 	
-	function getTotales( Cuenta $cuenta = null, \Datetime $fecha = null){
+	function getTotales( ?Cuenta $cuenta = null, ?\Datetime $fecha = null){
 	
 		$debe = 0;
 		$haber = 0;
@@ -87,7 +87,7 @@ class MovimientoCajaServiceImpl extends CrudService implements IMovimientoCajaSe
 		
 	}
 	
-	function getTotalesTarjetas( $cuentas, \Datetime $fecha = null){
+	function getTotalesTarjetas( $cuentas, ?\Datetime $fecha = null){
 	
 		$debe = 0;
 		$haber = 0;
@@ -126,11 +126,11 @@ class MovimientoCajaServiceImpl extends CrudService implements IMovimientoCajaSe
 	
 	
 	
-	function getTotalesMes( Cuenta $cuenta = null, \Datetime $fecha = null){
+	function getTotalesMes( ?Cuenta $cuenta = null, ?\Datetime $fecha = null){
 		throw new ServiceException("sin implementar");
 	}
 	
-	function getTotalesAnioPorMes( Cuenta $cuenta = null, $anio){
+	function getTotalesAnioPorMes( ?Cuenta $cuenta, $anio){
 		throw new ServiceException("sin implementar");
 	}
 	

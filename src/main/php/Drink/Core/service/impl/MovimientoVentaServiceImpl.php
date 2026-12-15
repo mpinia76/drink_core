@@ -55,7 +55,7 @@ class MovimientoVentaServiceImpl extends MovimientoCajaServiceImpl {
 		
 	}
 	
-	function getTotales( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotales( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotales($cuenta, $fecha);
 		$totales = $result[0];
@@ -65,21 +65,21 @@ class MovimientoVentaServiceImpl extends MovimientoCajaServiceImpl {
 	
 	
 	
-	function getTotalesPorCategoria( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotalesPorCategoria( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotalesPorCategoria($cuenta, $fecha);
 		return $result;
 		
 	}
 	
-	function getTotalesMes( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotalesMes( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotalesMes($cuenta, $fecha);
 		return $result;
 		
 	}
 	
-	function getTotalesAnioPorMes( Cuenta $cuenta=null, $anio){
+	function getTotalesAnioPorMes( ?Cuenta $cuenta, $anio){
 		
 		$result = $this->getDAO()->getTotalesAnioPorMes($cuenta, $anio);
 		return $result;

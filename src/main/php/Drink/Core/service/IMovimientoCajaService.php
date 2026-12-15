@@ -18,15 +18,15 @@ use Cose\Crud\service\ICrudService;
 interface IMovimientoCajaService extends ICrudService {
 	
 	
-	function getMovimientos( Cuenta $cuenta, \Datetime $fecha = null);
+	function getMovimientos( Cuenta $cuenta, ?\Datetime $fecha = null);
 	
-	function getMovimientosTarjetas( $cuentas, \Datetime $fecha = null);
+	function getMovimientosTarjetas( $cuentas, ?\Datetime $fecha = null);
 	
-	function getTotales( Cuenta $cuenta = null, \Datetime $fecha = null);
+	function getTotales( ?Cuenta $cuenta = null, ?\Datetime $fecha = null);
 	
-	function getTotalesTarjetas( $cuentas, \Datetime $fecha = null);
+	function getTotalesTarjetas( $cuentas, ?\Datetime $fecha = null);
 	
-	function getTotalesMes( Cuenta $cuenta, \Datetime $fecha = null);
+	function getTotalesMes( Cuenta $cuenta, ?\Datetime $fecha = null);
 	
 	function getTotalesAnioPorMes( Cuenta $cuenta, $anio);
 	

@@ -3,11 +3,11 @@
         "psr-0": {
             "Drink\\Core": "src/main/php",
             "Drink\\Core\\Test": "src/test/php",
-            "Cose": "D:/Documents/Mis Webs/codnet_services/cose/src/main/php",
-        	"Cose\\Security": "D:/Documents/Mis Webs/codnet_services/cose_security/src/main/php",
-        	"Cose\\Catalogo": "D:/Documents/Mis Webs/codnet_services/cose_catalogo/src/main/php",
-        	"Cose\\Crud": "D:/Documents/Mis Webs/codnet_services/cose_crud/src/main/php"
-        	
+            "Cose": "../codnet_services/cose/src/main/php",
+        	"Cose\\Security": "../codnet_services/cose_security/src/main/php",
+        	"Cose\\Catalogo": "../codnet_services/cose_catalogo/src/main/php",
+        	"Cose\\Crud": "../codnet_services/cose_crud/src/main/php"
+
         }
     },
     "repositories": [
@@ -17,13 +17,18 @@
         }
     ],
     "require": {
+        "php": ">=7.4",
         "apache/log4php": "2.3.0",
-        "doctrine/orm": "2.6.2",
+        "doctrine/orm": "^2.19",
+        "doctrine/common": "^3.0.3",
+        "doctrine/cache": "1.12.1",
         "symfony/expression-language": "~3.4|~4.0",
         "symfony/dependency-injection": "~3.4|~4.0",
         "doctrine/annotations": "~1.0",
-        "doctrine/common": "2.8.1",
         "niktux/addendum": "dev-master",
         "phpmailer/phpmailer": "~6.0"
+    },
+    "config": {
+        "platform": { "php": "7.3.0" }
     }
 }

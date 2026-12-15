@@ -112,7 +112,7 @@ class MovimientoVentaDoctrineDAO extends CrudDAO implements IMovimientoVentaDAO{
 	}
 
 
-	public function getTotales(Cuenta $cuenta=null, \Datetime $fecha = null){
+	public function getTotales(?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 	
 		try {
 			
@@ -160,7 +160,7 @@ class MovimientoVentaDoctrineDAO extends CrudDAO implements IMovimientoVentaDAO{
 	
 
 
-	public function getTotalesPorCategoria(Cuenta $cuenta =null, \Datetime $fecha = null){
+	public function getTotalesPorCategoria(?Cuenta $cuenta =null, ?\Datetime $fecha = null){
 	
 		try {
 			
@@ -212,7 +212,7 @@ class MovimientoVentaDoctrineDAO extends CrudDAO implements IMovimientoVentaDAO{
 		}
 	}
 	
-	public function getTotalesMes(Cuenta $cuenta=null, \Datetime $fecha){
+	public function getTotalesMes(?Cuenta $cuenta, \Datetime $fecha){
 	
 		try {
 			
@@ -261,7 +261,7 @@ class MovimientoVentaDoctrineDAO extends CrudDAO implements IMovimientoVentaDAO{
 		}
 	}
 	
-	public function getTotalesAnioPorMes(Cuenta $cuenta=null, $anio){
+	public function getTotalesAnioPorMes(?Cuenta $cuenta, $anio){
 	
 		try {
 			

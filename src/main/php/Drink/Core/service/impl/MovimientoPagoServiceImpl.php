@@ -32,7 +32,7 @@ class MovimientoPagoServiceImpl extends MovimientoCajaServiceImpl {
 		return DAOFactory::getMovimientoPagoDAO();
 	}
 		
-	function getTotales( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotales( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotales($cuenta, $fecha);
 		$totales = $result[0];
@@ -40,14 +40,14 @@ class MovimientoPagoServiceImpl extends MovimientoCajaServiceImpl {
 		
 	}
 	
-	function getTotalesMes( Cuenta $cuenta=null, \Datetime $fecha = null){
+	function getTotalesMes( ?Cuenta $cuenta=null, ?\Datetime $fecha = null){
 		
 		$result = $this->getDAO()->getTotalesMes($cuenta, $fecha);
 		return $result;
 		
 	}
 	
-	function getTotalesAnioPorMes( Cuenta $cuenta=null, $anio){
+	function getTotalesAnioPorMes( ?Cuenta $cuenta, $anio){
 		
 		$result = $this->getDAO()->getTotalesAnioPorMes($cuenta, $anio);
 		return $result;
