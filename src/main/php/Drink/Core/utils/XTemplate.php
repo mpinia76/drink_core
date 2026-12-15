@@ -899,7 +899,8 @@ class XTemplate {
      */
 	public function scan_globals () {
 
-		reset($GLOBALS);
+		// PHP 8.1+: $GLOBALS es read-only, reset() por referencia da Error
+		$GLOB = array();
 
 		foreach ($GLOBALS as $k => $v) {
 			$GLOB[$k] = $v;
