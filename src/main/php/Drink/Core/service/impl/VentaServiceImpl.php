@@ -121,6 +121,10 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 	 * @see src/main/php/Drink/Core/service/Drink\Core\service.IVentaService::cobrar()
 	 */
 	public function cobrar(Venta $venta, Cuenta $cuenta, User $user, $montoPagar, $montoActualizado){
+		// PHP 8: montos vacíos ('') o null rompen la aritmética
+		$montoPagar = is_numeric($montoPagar) ? (float)$montoPagar : 0;
+		$montoActualizado = is_numeric($montoActualizado) ? (float)$montoActualizado : 0;
+
 
 		$this->validateOnCobrar($venta, $cuenta);
 
@@ -179,9 +183,9 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 		$ganancia -=$total-$costo+$comision;
 		$venta->setGanancia( $ganancia );
 
-		$venta->setMontoActualizado($venta->getMontoActualizado()+$montoActualizado);
-		$venta->setMontoPagado($venta->getMontoPagado()+$montoPagar);
-		$venta->setMontoDebe($venta->getMontoDebe()-($montoPagar-$montoActualizado));
+		$venta->setMontoActualizado(($venta->getMontoActualizado() ?? 0)+$montoActualizado);
+		$venta->setMontoPagado(($venta->getMontoPagado() ?? 0)+$montoPagar);
+		$venta->setMontoDebe(($venta->getMontoDebe() ?? 0)-($montoPagar-$montoActualizado));
 
 
 
@@ -480,6 +484,10 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 	 * @see src/main/php/Drink/Core/service/Drink\Core\service.IVentaService::cobrarCtaCte()
 	 */
 	public function cobrarCtaCte(Venta $venta, User $user, $montoPagar, $montoActualizado){
+		// PHP 8: montos vacíos ('') o null rompen la aritmética
+		$montoPagar = is_numeric($montoPagar) ? (float)$montoPagar : 0;
+		$montoActualizado = is_numeric($montoActualizado) ? (float)$montoActualizado : 0;
+
 
 		$this->validateOnCobrarCtaCte($venta);
 
@@ -543,9 +551,9 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 		//seteamos lo que debe en 0.
 
 
-		$venta->setMontoActualizado($venta->getMontoActualizado()+$montoActualizado);
-		$venta->setMontoPagado($venta->getMontoPagado()+$montoPagar);
-		$venta->setMontoDebe($venta->getMontoDebe()-($montoPagar-$montoActualizado));
+		$venta->setMontoActualizado(($venta->getMontoActualizado() ?? 0)+$montoActualizado);
+		$venta->setMontoPagado(($venta->getMontoPagado() ?? 0)+$montoPagar);
+		$venta->setMontoDebe(($venta->getMontoDebe() ?? 0)-($montoPagar-$montoActualizado));
 
 		if ($venta->getMontoDebe()==0) {
 			$venta->setEstado( EstadoVenta::Pagada );
