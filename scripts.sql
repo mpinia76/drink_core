@@ -219,4 +219,33 @@ CREATE TABLE drink_pedido (
      ALTER TABLE drink_movimiento_caja ADD pedido_oid INT DEFAULT NULL;
      ALTER TABLE drink_movimiento_caja ADD CONSTRAINT FK_CE7EF47CEFBAC5E4 FOREIGN KEY (pedido_oid) REFERENCES drink_pedido (oid);
      CREATE INDEX IDX_CE7EF47CEFBAC5E4 ON drink_movimiento_caja (pedido_oid);
-     
+
+     -- =====================================================================
+     -- 28/11/2026 Jornada de caja (apertura / cierre diario, caja compartida)
+     -- =====================================================================
+     CREATE TABLE drink_jornada_caja (
+     oid INT AUTO_INCREMENT NOT NULL,
+     fecha DATE NOT NULL,
+     horaApertura DATETIME NOT NULL,
+     montoInicial DOUBLE PRECISION NOT NULL,
+     saldoSistemaApertura DOUBLE PRECISION DEFAULT NULL,
+     userApertura_oid INT DEFAULT NULL,
+     horaCierre DATETIME DEFAULT NULL,
+     montoCierre DOUBLE PRECISION DEFAULT NULL,
+     ingresos DOUBLE PRECISION DEFAULT NULL,
+     egresos DOUBLE PRECISION DEFAULT NULL,
+     montoEsperado DOUBLE PRECISION DEFAULT NULL,
+     diferencia DOUBLE PRECISION DEFAULT NULL,
+     userCierre_oid INT DEFAULT NULL,
+     observacionesApertura VARCHAR(255) DEFAULT NULL,
+     observacionesCierre VARCHAR(255) DEFAULT NULL,
+     INDEX IDX_JORNADA_CAJA_FECHA (fecha),
+     INDEX IDX_JORNADA_CAJA_CIERRE (horaCierre),
+     INDEX IDX_JORNADA_CAJA_USER_AP (userApertura_oid),
+     INDEX IDX_JORNADA_CAJA_USER_CI (userCierre_oid),
+     PRIMARY KEY(oid)
+     )
+     DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE = InnoDB;
+
+     ALTER TABLE drink_jornada_caja ADD CONSTRAINT FK_JORNADA_CAJA_USER_AP FOREIGN KEY (userApertura_oid) REFERENCES security_user (oid);
+     ALTER TABLE drink_jornada_caja ADD CONSTRAINT FK_JORNADA_CAJA_USER_CI FOREIGN KEY (userCierre_oid) REFERENCES security_user (oid);

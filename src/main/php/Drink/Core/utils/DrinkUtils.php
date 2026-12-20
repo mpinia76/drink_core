@@ -62,6 +62,12 @@ class DrinkUtils {
 
 	const DRINK_CAJA_DEFAULT = 1;
 
+	/**
+	 * si es true, no se puede vender / cobrar en efectivo / pagar gastos o pedidos
+	 * sin una jornada de caja abierta.
+	 */
+	const DRINK_EXIGIR_JORNADA_CAJA = true;
+
 	const DRINK_CLIENTE_DEFAULT = 1;
 
 	const DRINK_VENDEDOR_DEFAULT = 1;

@@ -53,6 +53,7 @@ use Drink\Core\dao\impl\ActualizacionDoctrineDAO;
 use Drink\Core\dao\impl\MovimientoActualizacionDoctrineDAO;
 
 use Drink\Core\dao\impl\VendedorDoctrineDAO;
+use Drink\Core\dao\impl\JornadaCajaDoctrineDAO;
 
 use Drink\Core\dao\impl\DetalleVentaDoctrineDAO;
 
@@ -435,4 +436,15 @@ class DAOFactory {
 	
 		return new MovimientoPedidoDoctrineDAO();	
 	}
+
+	/**
+	 * DAO para JornadaCaja.
+	 *
+	 * @return IJornadaCajaDAO
+	 */
+	public static function getJornadaCajaDAO(){
+
+		return new JornadaCajaDoctrineDAO();
+	}
+
 }

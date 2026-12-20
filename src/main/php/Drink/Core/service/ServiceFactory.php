@@ -52,6 +52,7 @@ use Drink\Core\service\impl\ActualizacionServiceImpl;
 use Drink\Core\service\impl\MovimientoActualizacionServiceImpl;
 
 use Drink\Core\service\impl\VendedorServiceImpl;
+use Drink\Core\service\impl\JornadaCajaServiceImpl;
 
 use Drink\Core\service\impl\DetalleVentaServiceImpl;
 
@@ -437,4 +438,15 @@ class ServiceFactory {
 		return new MovimientoPedidoServiceImpl();	
 	}
 	
+
+	/**
+	 * Service para JornadaCaja (apertura/cierre de caja).
+	 *
+	 * @return IJornadaCajaService
+	 */
+	public static function getJornadaCajaService(){
+
+		return new JornadaCajaServiceImpl();
+	}
+
 }
