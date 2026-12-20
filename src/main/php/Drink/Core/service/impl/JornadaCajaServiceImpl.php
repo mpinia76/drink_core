@@ -67,9 +67,9 @@ class JornadaCajaServiceImpl extends CrudService implements IJornadaCajaService 
 		$jornada->setObservacionesApertura( $observaciones );
 
 		try{
-			$caja = DrinkUtils::getCajaDeafault();
+			$caja = DrinkUtils::getCuentaUnica();
 			$jornada->setSaldoSistemaApertura( $caja->getSaldo() );
-		}catch(\Exception $e){
+		}catch(\Throwable $e){
 			//es informativo, no bloquea la apertura.
 		}
 
@@ -159,7 +159,7 @@ class JornadaCajaServiceImpl extends CrudService implements IJornadaCajaService 
 		$desde = $jornada->getHoraApertura();
 
 		$criteria = new MovimientoCajaCriteria();
-		$criteria->setCuenta( DrinkUtils::getCajaDeafault() );
+		$criteria->setCuenta( DrinkUtils::getCuentaUnica() );
 		//el DAO compara por día ("Y-m-d"), el filtro fino por hora lo hacemos acá.
 		$criteria->setFechaDesde( new \Datetime( $desde->format("Y-m-d") ) );
 
