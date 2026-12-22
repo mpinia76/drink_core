@@ -95,7 +95,7 @@ class PresupuestoDoctrineDAO extends CrudDAO implements IPresupuestoDAO{
 		}
 		
 		$estados = $criteria->getEstados();
-		if( !empty($estados) && count( $estados>0) ){
+		if( !empty($estados) && count( $estados ) > 0 ){
 			
 			$strEstados = implode(",", $estados );
 			

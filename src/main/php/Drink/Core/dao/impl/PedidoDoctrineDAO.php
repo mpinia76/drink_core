@@ -105,7 +105,7 @@ class PedidoDoctrineDAO extends CrudDAO implements IPedidoDAO{
 		}
 
 		$estados = $criteria->getEstados();
-		if( !empty($estados) && count( $estados>0) ){
+		if( !empty($estados) && count( $estados ) > 0 ){
 
 			$strEstados = implode(",", $estados );
 
