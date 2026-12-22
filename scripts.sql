@@ -249,3 +249,21 @@ CREATE TABLE drink_pedido (
 
      ALTER TABLE drink_jornada_caja ADD CONSTRAINT FK_JORNADA_CAJA_USER_AP FOREIGN KEY (userApertura_oid) REFERENCES security_user (oid);
      ALTER TABLE drink_jornada_caja ADD CONSTRAINT FK_JORNADA_CAJA_USER_CI FOREIGN KEY (userCierre_oid) REFERENCES security_user (oid);
+
+     -- =====================================================================
+     -- 22/12/2026 Cobros por transferencia
+     -- La cuenta "Transferencias" (Banco, numero = 'TRANSFERENCIAS') la crea el
+     -- sistema solo la primera vez que se cobra por transferencia
+     -- (DrinkUtils::getCuentaTransferencias). Solo hace falta que exista la tabla
+     -- drink_banco; si ya existe, esto no hace nada.
+     -- =====================================================================
+     CREATE TABLE IF NOT EXISTS drink_banco (
+     oid INT NOT NULL,
+     nombre VARCHAR(255) NOT NULL,
+     cbu VARCHAR(255) NOT NULL,
+     titular VARCHAR(255) NOT NULL,
+     cuit VARCHAR(255) NOT NULL,
+     PRIMARY KEY(oid),
+     CONSTRAINT FK_DRINK_BANCO_CUENTA FOREIGN KEY (oid) REFERENCES drink_cuenta (oid) ON DELETE CASCADE
+     )
+     DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE = InnoDB;

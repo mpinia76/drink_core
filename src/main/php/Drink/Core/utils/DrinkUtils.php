@@ -68,6 +68,12 @@ class DrinkUtils {
 	 */
 	const DRINK_EXIGIR_JORNADA_CAJA = true;
 
+	/**
+	 * número de la cuenta (Banco) donde se registran los cobros por transferencia.
+	 * No es la caja: no suma al efectivo esperado del cierre.
+	 */
+	const DRINK_CUENTA_TRANSFERENCIAS_NUMERO = 'TRANSFERENCIAS';
+
 	const DRINK_CLIENTE_DEFAULT = 1;
 
 	const DRINK_VENDEDOR_DEFAULT = 1;
@@ -832,6 +838,40 @@ class DrinkUtils {
 	public static function getCuentaUnica(){
 
 		return ServiceFactory::getCuentaService()->get( self::DRINK_CUENTA_UNICA );
+	}
+
+	/**
+	 * cuenta donde se registran los cobros por transferencia.
+	 * Si no existe, la crea (Banco "Transferencias", saldo inicial 0).
+	 * @return \Drink\Core\model\Banco
+	 */
+	public static function getCuentaTransferencias(){
+
+		$criteria = new \Drink\Core\criteria\BancoCriteria();
+		$criteria->setNumero( self::DRINK_CUENTA_TRANSFERENCIAS_NUMERO );
+		$bancos = ServiceFactory::getBancoService()->getList( $criteria );
+		if( count($bancos) > 0 )
+			return $bancos[0];
+
+		$banco = new \Drink\Core\model\Banco();
+		$banco->setNumero( self::DRINK_CUENTA_TRANSFERENCIAS_NUMERO );
+		$banco->setNombre( "Transferencias" );
+		$banco->setFecha( new \Datetime() );
+		$banco->setSaldoInicial( 0 );
+		$banco->setCbu( "" );
+		$banco->setTitular( "" );
+		$banco->setCuit( "" );
+		ServiceFactory::getBancoService()->add( $banco );
+
+		return $banco;
+	}
+
+	/**
+	 * true si la cuenta es la de transferencias.
+	 */
+	public static function isCuentaTransferencias( $cuenta ){
+		return ($cuenta instanceof \Drink\Core\model\Banco)
+			&& $cuenta->getNumero() == self::DRINK_CUENTA_TRANSFERENCIAS_NUMERO;
 	}
 
 	public static function getCajaDeafault(){

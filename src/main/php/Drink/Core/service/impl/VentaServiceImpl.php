@@ -162,25 +162,16 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 		$vendedor = DAOFactory::getVendedorDAO()->get( $venta->getVendedor()->getOid() );
 
 		if ($vendedor->getComision()) {
-			$cuentaComision = DrinkUtils::getCuentaUnica();
+			// dic 2026: la comisión se le paga al vendedor una vez por mes, no sale
+			// de la caja al cobrar. Queda registrada en la venta (acumulada si se
+			// cobra en partes, p.ej. seña + resto).
 			$comision = round($montoPagar*($vendedor->getComision()/100),1);
-			$movimiento = new MovimientoVenta();
-			$movimiento->setDebe($comision);
-			$movimiento->setFecha( new \Datetime() );
-			$movimiento->setHaber( 0 );
-			$movimiento->setObservaciones("");
-			$movimiento->setVenta($venta);
-			$movimiento->setCuenta($cuentaComision);
-
-			$movimiento->setConcepto( DrinkUtils::getConceptoMovimientoComisionVenta() );
-			$movimiento->setUser($user);
-
-			ServiceFactory::getMovimientoVentaService()->add( $movimiento );
 		}
 
-		$venta->setComision( $comision );
+		$comisionTotal = round( ($venta->getComision() ?? 0) + $comision, 1 );
+		$venta->setComision( $comisionTotal );
 
-		$ganancia -=$total-$costo+$comision;
+		$ganancia -=$total-$costo+$comisionTotal;
 		$venta->setGanancia( $ganancia );
 
 		$venta->setMontoActualizado(($venta->getMontoActualizado() ?? 0)+$montoActualizado);
@@ -210,7 +201,7 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 		$movimiento->setUser($user);
         if(!DrinkUtils::isAdmin($user)){
 		//if ($user->getUsername()=='melisa'){
-		    $formaPago=($cuenta->getOid()==1)?'Efectivo':'Tarjeta';
+		    $formaPago=($cuenta->getOid()==1)?'Efectivo':(DrinkUtils::isCuentaTransferencias($cuenta)?'Transferencia':'Tarjeta');
 		    $estado='';
             switch ($venta->getEstado()) {
                 case '1':
@@ -524,25 +515,16 @@ class VentaServiceImpl extends CrudService implements IVentaService {
 		$vendedor = DAOFactory::getVendedorDAO()->get( $venta->getVendedor()->getOid() );
 
 		if ($vendedor->getComision()) {
-			$cuentaComision = DrinkUtils::getCuentaUnica();
+			// dic 2026: la comisión se le paga al vendedor una vez por mes, no sale
+			// de la caja al cobrar. Queda registrada en la venta (acumulada si se
+			// cobra en partes, p.ej. seña + resto).
 			$comision = round($montoPagar*($vendedor->getComision()/100),1);
-			$movimiento = new MovimientoVenta();
-			$movimiento->setDebe($comision);
-			$movimiento->setFecha( new \Datetime() );
-			$movimiento->setHaber( 0 );
-			$movimiento->setObservaciones("");
-			$movimiento->setVenta($venta);
-			$movimiento->setCuenta($cuentaComision);
-
-			$movimiento->setConcepto( DrinkUtils::getConceptoMovimientoComisionVenta() );
-			$movimiento->setUser($user);
-
-			ServiceFactory::getMovimientoVentaService()->add( $movimiento );
 		}
 
-		$venta->setComision( $comision );
+		$comisionTotal = round( ($venta->getComision() ?? 0) + $comision, 1 );
+		$venta->setComision( $comisionTotal );
 
-		$ganancia -=$total-$costo+$comision;
+		$ganancia -=$total-$costo+$comisionTotal;
 
 
 		//$ganancia -=$total-$costo;
